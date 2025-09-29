@@ -1,6 +1,35 @@
+"use client";
+// import { headers } from "next/headers";
 import Image from "next/image";
+import { useState } from "react";
 
 export default function Contact() {
+  // const [email, setEmail] = useState(false);
+
+  // const handleSubmit = async (e) => {
+  //   e.preventDefault();
+  //   const data = {
+  //     email: e.target.email.value,
+  //     message: e.target.message.value,
+  //   };
+  //   const JSONData = JSON.stringify(data);
+  //   const endpoint = "/api/send";
+
+  //   const options = {
+  //     method: "POST",
+  //     headers: { "Content-Type": "application/json" },
+  //     body: JSONData,
+  //   };
+
+  //   const response = await fetch(endpoint, options);
+  //   const resData = await response.json();
+
+  //   if (response.status === 200) {
+  //     console.log("message sent");
+  //     setEmail(true);
+  //   }
+  // };
+
   return (
     <>
       <section className=" bg-gradient-to-r from-gray-800 to-purple-950 text-white py-15 text-center mt-16 font-roboto flex justify-around gap-5  w-full place-content-center place-self-center">
@@ -55,27 +84,40 @@ export default function Contact() {
           </div>
         </div>
 
-        <div className="flex flex-col w-2xl">
-          <label htmlFor="email" className="place-self-start pl-2 mb-1">Your Email</label>
-          <input
-            className="border-white border-2 rounded-[10px] py-2 px-3 mb-4"
-            name="email"
-            type="email"
-            required
-            placeholder="example@gmail.com"
-          ></input>
+        {/* {email ? (
+          <p>email submitted</p>
+        ) : ( */}
+          <form 
+          // onSubmit={handleSubmit}
+          >
+            {" "}
+            <div className="flex flex-col w-2xl">
+              <label htmlFor="email" className="place-self-start pl-2 mb-1">
+                Your Email
+              </label>
+              <input
+                className="border-white border-2 rounded-[10px] py-2 px-3 mb-4"
+                name="email"
+                type="email"
+                required
+                placeholder="example@gmail.com"
+              ></input>
 
-          <label htmlFor="message" className="place-self-start pl-2 mb-1">Message</label>
-          <textarea
-            className="border-white border-2 rounded-[10px] py-2 px-3 mb-4"
-            rows={4}
-             required
-            placeholder="Let's talk about..."
-          ></textarea>
-          <a className="mt-5 py-2 px-6 rounded-[10px] bg-white text-black cursor-pointer hover:scale-105 transition-transform duration-300">
-            Send Message
-          </a>
-        </div>
+              <label htmlFor="message" className="place-self-start pl-2 mb-1">
+                Message
+              </label>
+              <textarea
+                className="border-white border-2 rounded-[10px] py-2 px-3 mb-4"
+                rows={4}
+                required
+                placeholder="Let's talk about..."
+              ></textarea>
+              <a className="mt-5 py-2 px-6 rounded-[10px] bg-white text-black cursor-pointer hover:scale-105 transition-transform duration-300">
+                Send Message
+              </a>
+            </div>
+          </form>
+        {/* )} */}
       </section>
     </>
   );
